@@ -1,0 +1,5 @@
+/* App-level layout overrides (most styles are in index.css) */
+
+.app-container {
+  max-width: 1100px;
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "sender": "Sarah Johnson <sarah.johnson@techcorp.com>",
+    "subject": "Senior Python Developer Position — Application",
+    "email_text": "From: Sarah Johnson <sarah.johnson@techcorp.com>\nSubject: Senior Python Developer Position — Application\n\nHi,\n\nI came across your company's listing for a Senior Python Developer on LinkedIn. I have over 8 years of experience in Python development, with expertise in FastAPI, Django, and data engineering.\n\nI'd love to discuss how my skills align with your team's needs. I've attached my resume for your review.\n\nLooking forward to hearing from you.\n\nBest regards,\nSarah Johnson",
+    "expected_intent": "job_inquiry"
+  },
+  {
+    "id": 2,
+    "sender": "Michael Chen <m.chen@startup.io>",
+    "subject": "Quick sync this week?",
+    "email_text": "From: Michael Chen <m.chen@startup.io>\nSubject: Quick sync this week?\n\nHey there,\n\nI wanted to see if you're available for a 30-minute call this Thursday or Friday to discuss the Q1 roadmap and align on priorities.\n\nLet me know what time works best, and I'll send a Zoom invite.\n\nCheers,\nMichael",
+    "expected_intent": "meeting_request"
+  },
+  {
+    "id": 3,
+    "sender": "Help Desk <support@customerapp.com>",
+    "subject": "Re: Login issue — Ticket #4821",
+    "email_text": "From: Help Desk <support@customerapp.com>\nSubject: Re: Login issue — Ticket #4821\n\nHello,\n\nI'm still unable to log into my account after resetting my password. The page keeps showing a 500 error. I've tried different browsers and cleared my cache.\n\nThis is urgent as I need to access my billing information. Can someone please help?\n\nThanks,\nJames Wright",
+    "expected_intent": "support_request"
+  },
+  {
+    "id": 4,
+    "sender": "Lisa Park <lisa@cloudvendor.io>",
+    "subject": "Exclusive offer: 40% off Enterprise Cloud Plan",
+    "email_text": "From: Lisa Park <lisa@cloudvendor.io>\nSubject: Exclusive offer: 40% off Enterprise Cloud Plan\n\nHi,\n\nI'm reaching out because I noticed your company has been growing rapidly. We'd love to offer you an exclusive 40% discount on our Enterprise Cloud Plan — perfect for teams scaling their infrastructure.\n\nOur platform includes auto-scaling, 99.99% uptime SLA, and dedicated support.\n\nWould you be open to a quick demo this week?\n\nBest,\nLisa Park\nAccount Executive, CloudVendor",
+    "expected_intent": "sales"
+  },
+  {
+    "id": 5,
+    "sender": "Prize Notification <winner@luckydraw99.xyz>",
+    "subject": "🎉 CONGRATULATIONS! You've WON $1,000,000!!!",
+    "email_text": "From: Prize Notification <winner@luckydraw99.xyz>\nSubject: 🎉 CONGRATULATIONS! You've WON $1,000,000!!!\n\nDear Lucky Winner,\n\nCONGRATULATIONS! You've been selected as the winner of our annual sweepstakes! Click here to claim your $1,000,000 prize NOW!\n\nAct now — this is a limited time offer. Wire transfer fee of only $50 required to release your funds.\n\nClick here: http://totally-legit-prize.xyz/claim\n\nDon't miss out!",
+    "expected_intent": "spam"
+  },
+  {
+    "id": 6,
+    "sender": "David Kim <david.kim@university.edu>",
+    "subject": "Research collaboration opportunity",
+    "email_text": "From: David Kim <david.kim@university.edu>\nSubject: Research collaboration opportunity\n\nDear colleague,\n\nI'm a professor at the Computer Science department and I've been following your work on NLP systems. I believe there could be a great opportunity for collaboration on a research paper exploring transformer architectures for low-resource languages.\n\nWould you be interested in discussing this further?\n\nBest regards,\nDr. David Kim",
+    "expected_intent": "other"
+  },
+  {
+    "id": 7,
+    "sender": "HR Team <careers@bigtech.com>",
+    "subject": "We'd love to have you on our team!",
+    "email_text": "From: HR Team <careers@bigtech.com>\nSubject: We'd love to have you on our team!\n\nHi,\n\nWe reviewed your profile and believe you'd be a great fit for our Machine Learning Engineer role. The position offers competitive compensation, remote flexibility, and the chance to work on cutting-edge AI projects.\n\nWould you like to schedule an initial conversation with our hiring manager?\n\nWarm regards,\nBigTech HR Team",
+    "expected_intent": "job_inquiry"
+  },
+  {
+    "id": 8,
+    "sender": "Amanda Torres <amanda@designstudio.com>",
+    "subject": "Project kickoff meeting — January 15",
+    "email_text": "From: Amanda Torres <amanda@designstudio.com>\nSubject: Project kickoff meeting — January 15\n\nHi team,\n\nI'd like to schedule our project kickoff meeting for January 15th at 2 PM EST. We'll cover the project scope, timeline, deliverables, and team responsibilities.\n\nPlease confirm your availability. If this time doesn't work, suggest alternatives and I'll adjust.\n\nCalendar invite to follow.\n\nThanks,\nAmanda Torres\nProject Manager",
+    "expected_intent": "meeting_request"
+  },
+  {
+    "id": 9,
+    "sender": "Alex Rivera <alex.r@client.co>",
+    "subject": "Bug report: Data export not working",
+    "email_text": "From: Alex Rivera <alex.r@client.co>\nSubject: Bug report: Data export not working\n\nHello Support Team,\n\nI'm experiencing a critical issue with the data export feature. When I click 'Export to CSV', the download starts but the file is empty (0 bytes). This has been happening since the last update on Monday.\n\nEnvironment: Chrome 120, Windows 11\nAccount: Enterprise plan\n\nThis is blocking our monthly reporting. Please prioritize.\n\nBest,\nAlex Rivera",
+    "expected_intent": "support_request"
+  },
+  {
+    "id": 10,
+    "sender": "Partnership Team <biz@saasplatform.com>",
+    "subject": "Partnership proposal — mutual growth opportunity",
+    "email_text": "From: Partnership Team <biz@saasplatform.com>\nSubject: Partnership proposal — mutual growth opportunity\n\nHi,\n\nI'm the Head of Partnerships at SaaSPlatform. We've been following your product's growth and believe there's a strong synergy between our platforms.\n\nWe'd like to propose an integration partnership that could benefit both our user bases. Our platform serves 50,000+ businesses, and we think your tool would be a valuable addition to our marketplace.\n\nWould you be open to exploring this?\n\nBest regards,\nPartnership Team",
+    "expected_intent": "sales"
+  },
+  {
+    "id": 11,
+    "sender": "Security Alert <no-reply@bankfraud.net>",
+    "subject": "URGENT: Your account has been compromised!",
+    "email_text": "From: Security Alert <no-reply@bankfraud.net>\nSubject: URGENT: Your account has been compromised!\n\nDear Valued Customer,\n\nWe have detected suspicious activity on your account. Your account will be suspended in 24 hours unless you verify your identity immediately.\n\nClick here to verify: http://fake-bank-login.xyz/verify\n\nThis is urgent action required. Act now to protect your account.\n\nSecurity Team",
+    "expected_intent": "spam"
+  },
+  {
+    "id": 12,
+    "sender": "Tom Baker <tom.baker@newsletter.com>",
+    "subject": "Weekly tech digest — Issue #47",
+    "email_text": "From: Tom Baker <tom.baker@newsletter.com>\nSubject: Weekly tech digest — Issue #47\n\nHey reader,\n\nHere's your weekly roundup of the top stories in tech:\n\n1. AI regulation updates in the EU\n2. New open-source LLM benchmarks\n3. The rise of edge computing\n\nRead the full digest on our blog. Hit reply if you have any feedback!\n\nCheers,\nTom",
+    "expected_intent": "other"
+  },
+  {
+    "id": 13,
+    "sender": "Emma Walsh <emma.walsh@recruiter.com>",
+    "subject": "Contract opportunity — Full-Stack Developer",
+    "email_text": "From: Emma Walsh <emma.walsh@recruiter.com>\nSubject: Contract opportunity — Full-Stack Developer\n\nHi,\n\nI'm a tech recruiter and I have a 6-month contract opportunity for a Full-Stack Developer with React and Node.js experience. The client is a Fortune 500 company offering $85/hr.\n\nAre you currently open to new opportunities? I'd love to share the full job description if you're interested.\n\nBest,\nEmma Walsh\nSenior Recruiter",
+    "expected_intent": "job_inquiry"
+  },
+  {
+    "id": 14,
+    "sender": "Raj Patel <raj@teamlead.com>",
+    "subject": "Catch-up call re: Q2 planning",
+    "email_text": "From: Raj Patel <raj@teamlead.com>\nSubject: Catch-up call re: Q2 planning\n\nHi there,\n\nI'd like to set up a catch-up call to go over Q2 planning. We need to align on resource allocation and project priorities before the board meeting.\n\nAre you free next Tuesday between 10-12 PM? I'll book a Teams meeting.\n\nBest,\nRaj",
+    "expected_intent": "meeting_request"
+  },
+  {
+    "id": 15,
+    "sender": "Customer <frustrated.user@email.com>",
+    "subject": "Your app crashes every time I open it",
+    "email_text": "From: Customer <frustrated.user@email.com>\nSubject: Your app crashes every time I open it\n\nHi,\n\nI've been a loyal customer for 2 years, but your latest update completely broke the app. It crashes within 5 seconds of opening on my iPhone 15 Pro running iOS 17.2.\n\nI've tried reinstalling, restarting, and even factory resetting. Nothing works.\n\nThis is extremely frustrating. I need this fixed ASAP or I'll have to switch to a competitor.\n\nRegards,\nA frustrated user",
+    "expected_intent": "support_request"
+  },
+  {
+    "id": 16,
+    "sender": "Sales Bot <promos@megadeals.biz>",
+    "subject": "🔥 MEGA SALE: 90% off everything — TODAY ONLY! 🔥",
+    "email_text": "From: Sales Bot <promos@megadeals.biz>\nSubject: 🔥 MEGA SALE: 90% off everything — TODAY ONLY! 🔥\n\nDon't miss our BIGGEST SALE EVER!\n\n✅ 100% FREE shipping\n✅ Buy now, pay later\n✅ Double your income with our secret system\n✅ Limited time — Act now!\n\nClick here to order now: http://megadeals.biz/buy\n\nUnsubscribe here if you don't want to be a winner.",
+    "expected_intent": "spam"
+  },
+  {
+    "id": 17,
+    "sender": "Marketing Team <marketing@toolco.com>",
+    "subject": "See how ToolCo can boost your productivity by 3x",
+    "email_text": "From: Marketing Team <marketing@toolco.com>\nSubject: See how ToolCo can boost your productivity by 3x\n\nHi,\n\nAre you tired of juggling multiple project management tools? ToolCo brings everything together in one place.\n\nOur customers report 3x productivity gains within the first month. Here's what's included:\n- Task management\n- Time tracking\n- Team collaboration\n- Reporting dashboard\n\nI'd love to offer you a free 30-day trial and a demo walkthrough.\n\nInterested?\n\nBest regards,\nToolCo Marketing",
+    "expected_intent": "sales"
+  },
+  {
+    "id": 18,
+    "sender": "Mom <mom@family.com>",
+    "subject": "Dinner this Sunday?",
+    "email_text": "From: Mom <mom@family.com>\nSubject: Dinner this Sunday?\n\nHi sweetie,\n\nJust checking if you're coming for dinner this Sunday. I'm making your favorite pasta! Dad wants to know if you can help him with his laptop too.\n\nLet me know!\n\nLove,\nMom",
+    "expected_intent": "other"
+  },
+  {
+    "id": 19,
+    "sender": "Noreply <noreply@phishing-site.com>",
+    "subject": "Your crypto opportunity awaits — guaranteed income!",
+    "email_text": "From: Noreply <noreply@phishing-site.com>\nSubject: Your crypto opportunity awaits — guaranteed income!\n\nDear Investor,\n\nEarn $5,000 per day with our exclusive crypto trading bot! Guaranteed income with zero risk!\n\nJoin now and receive a FREE $500 bonus. Limited spots available — act now!\n\nClick here to start: http://crypto-scam.xyz\n\nThis is a risk-free, no obligation opportunity!",
+    "expected_intent": "spam"
+  },
+  {
+    "id": 20,
+    "sender": "Priya Sharma <priya@opensource.dev>",
+    "subject": "Thank you for your open source contribution",
+    "email_text": "From: Priya Sharma <priya@opensource.dev>\nSubject: Thank you for your open source contribution\n\nHi,\n\nI just wanted to say thank you for your recent pull request to our open-source project. Your implementation of the caching layer was elegant and well-tested.\n\nWe've merged it into the main branch. Would you be interested in becoming a maintainer? We'd love to have more contributors like you on the team.\n\nBest,\nPriya Sharma\nProject Maintainer",
+    "expected_intent": "other"
+  }
+]
