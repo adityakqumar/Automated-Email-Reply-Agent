@@ -14,7 +14,10 @@ from __future__ import annotations
 import json
 import logging
 import uuid
+from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
+import asyncio
 
 from fastapi import FastAPI, Depends, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -22,7 +25,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from .config import settings
-from .database import init_db, get_db
+from .database import init_db, get_db, SessionLocal
 from .schemas import (
     ClassifyRequest,
     GenerateReplyRequest,
@@ -43,10 +46,15 @@ from .schemas import (
     ParsedEmail,
     ClassificationResult,
     ReplyResult,
+    InboxEmail,
+    InboxResponse,
+    GenerateForEmailRequest,
+    GenerateForEmailResponse,
 )
 from .services.email_parser import parse_email
 from .services.intent_classifier import classify_intent
 from .services.reply_generator import generate_reply
+from .services.email_client import fetch_unread_emails, fetch_inbox_emails, send_email
 from .services.memory_manager import (
     store_email_log,
     update_email_log,
@@ -62,11 +70,21 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# ── Lifespan ──────────────────────────────────────────────────────────────
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    """Create DB tables on first run."""
+    init_db()
+    logger.info("Database initialised. %s v2.0.0 is ready.", settings.APP_NAME)
+    yield
+
 # ── App ───────────────────────────────────────────────────────────────────
 app = FastAPI(
     title=settings.APP_NAME,
     description="AI-powered email reply agent with intent classification, structured JSON outputs, retry logic, and human-in-the-loop approval.",
     version="2.0.0",
+    lifespan=lifespan,
 )
 
 # CORS
@@ -112,23 +130,92 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Startup
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.on_event("startup")
-def on_startup():
-    """Create DB tables on first run."""
-    init_db()
-    logger.info("Database initialised. %s v2.0.0 is ready.", settings.APP_NAME)
-
-
-# ═══════════════════════════════════════════════════════════════════════════
 # Health
 # ═══════════════════════════════════════════════════════════════════════════
 
 @app.get("/", response_model=HealthResponse)
 def root():
     return HealthResponse(message=f"{settings.APP_NAME} is running.", version="2.0.0")
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Inbox — Fetch emails from Gmail
+# ═══════════════════════════════════════════════════════════════════════════
+
+@app.get("/api/inbox", response_model=InboxResponse)
+async def get_inbox(limit: int = 50):
+    """Fetch recent emails from Gmail inbox without marking them as read."""
+    loop = asyncio.get_event_loop()
+    emails = await loop.run_in_executor(None, lambda: fetch_inbox_emails(limit))
+    inbox_emails = [InboxEmail(**em) for em in emails]
+    return InboxResponse(count=len(inbox_emails), emails=inbox_emails)
+
+
+@app.post("/api/inbox/generate", response_model=GenerateForEmailResponse)
+async def generate_for_inbox_email(req: GenerateForEmailRequest, db: Session = Depends(get_db)):
+    """
+    Generate an AI reply for a specific inbox email.
+    Runs classify → generate → store in one call.
+    """
+    loop = asyncio.get_event_loop()
+
+    def _do_generate():
+        # 1. Parse
+        parsed_dict = parse_email(req.body)
+        parsed_dict["sender"] = req.sender
+        parsed_dict["subject"] = req.subject
+        parsed = ParsedEmail(**parsed_dict)
+
+        # 2. Classify
+        classification = classify_intent(
+            body=parsed.body,
+            subject=parsed.subject,
+            sender=parsed.sender,
+        )
+
+        # Spam override
+        if parsed.is_spam_rule and classification.intent != "spam":
+            classification = classification.model_copy(update={
+                "intent": "spam",
+                "reasoning": f"Rule-based spam override. Original: {classification.reasoning}",
+            })
+
+        # 3. Retrieve context and generate reply
+        context = get_similar_context(db, classification.intent, parsed.sender)
+        reply = generate_reply(
+            body=parsed.body,
+            intent=classification.intent,
+            tone=req.tone.value,
+            subject=parsed.subject,
+            sender=parsed.sender,
+            context=context,
+        )
+
+        # 4. Store
+        log = store_email_log(
+            db=db,
+            original_email=req.body,
+            sender=parsed.sender,
+            subject=parsed.subject,
+            intent=classification.intent,
+            confidence=classification.confidence,
+            classification_reasoning=classification.reasoning,
+            generated_reply=reply.full_reply,
+            suggested_subject=reply.suggested_subject,
+            tone=req.tone.value,
+            status="draft_generated",
+            is_spam_rule=parsed.is_spam_rule,
+        )
+
+        return log.id, classification, reply
+
+    log_id, classification, reply = await loop.run_in_executor(None, _do_generate)
+
+    return GenerateForEmailResponse(
+        log_id=log_id,
+        classification=classification,
+        reply=reply,
+    )
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -250,11 +337,24 @@ def process_email(req: ProcessRequest, db: Session = Depends(get_db)):
 
 @app.post("/api/approve", response_model=ApproveResponse)
 def approve_reply(req: ApproveRequest, db: Session = Depends(get_db)):
-    """Approve (and optionally edit) the generated reply."""
-    log = update_email_log(db, req.log_id, approved_reply=req.approved_reply, status="approved")
-    if not log:
+    """Approve (and optionally edit) the generated reply, and send it."""
+    # First get the log to find the recipient and subject
+    log_data = get_email_log(db, req.log_id)
+    if not log_data:
         raise HTTPException(status_code=404, detail=f"Email log {req.log_id} not found.")
-    return ApproveResponse(message="Reply approved successfully!", log=log.to_dict())
+
+    subject = log_data.get("suggested_subject", "Re: Your Email")
+    if not subject.lower().startswith("re:"):
+        subject = f"Re: {subject}"
+    recipient = log_data.get("sender", "")
+    
+    # Send the email
+    success = send_email(to_address=recipient, subject=subject, body=req.approved_reply)
+    
+    status = "approved_and_sent" if success else "approved_send_failed"
+
+    log = update_email_log(db, req.log_id, approved_reply=req.approved_reply, status=status)
+    return ApproveResponse(message=f"Reply approved and {'sent' if success else 'failed to send'}!", log=log.to_dict())
 
 
 # ═══════════════════════════════════════════════════════════════════════════

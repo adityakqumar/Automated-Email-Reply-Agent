@@ -82,6 +82,7 @@ def call_llm(
     backoff = retry_backoff or settings.LLM_RETRY_BACKOFF
 
     client = OpenAI(
+        base_url=settings.OPENAI_BASE_URL,
         api_key=settings.OPENAI_API_KEY,
         timeout=settings.LLM_TIMEOUT,
     )

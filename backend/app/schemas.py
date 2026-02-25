@@ -211,6 +211,38 @@ class HealthResponse(BaseModel):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+# Inbox Flow Schemas
+# ═══════════════════════════════════════════════════════════════════════════
+
+class InboxEmail(BaseModel):
+    """A single email from the user's Gmail inbox."""
+    id: str
+    sender: str = ""
+    subject: str = ""
+    body: str = ""
+    date: str = ""
+    is_read: bool = False
+
+class InboxResponse(BaseModel):
+    status: str = "success"
+    count: int
+    emails: List[InboxEmail]
+
+class GenerateForEmailRequest(BaseModel):
+    """Request to generate an AI reply for a specific inbox email."""
+    sender: str = Field(..., min_length=1)
+    subject: str = ""
+    body: str = Field(..., min_length=1)
+    tone: ToneEnum = ToneEnum.FORMAL
+
+class GenerateForEmailResponse(BaseModel):
+    status: str = "success"
+    log_id: int
+    classification: ClassificationResult
+    reply: ReplyResult
+
+
+# ═══════════════════════════════════════════════════════════════════════════
 # Evaluation Schemas
 # ═══════════════════════════════════════════════════════════════════════════
 

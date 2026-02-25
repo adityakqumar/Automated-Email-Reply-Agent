@@ -15,7 +15,8 @@ class Settings(BaseSettings):
 
     # ── OpenAI ────────────────────────────────────────────────────────────
     OPENAI_API_KEY: str = ""
-    OPENAI_MODEL: str = "gpt-4o-mini"
+    OPENAI_MODEL: str = "llama-3.3-70b-versatile"
+    OPENAI_BASE_URL: str = "https://api.groq.com/openai/v1"
 
     # ── LLM Resilience ────────────────────────────────────────────────────
     LLM_MAX_RETRIES: int = 3            # Number of retry attempts
@@ -35,6 +36,13 @@ class Settings(BaseSettings):
     # ── General ───────────────────────────────────────────────────────────
     APP_NAME: str = "AI Email Reply Agent"
     DEBUG: bool = True
+
+    # ── Email Integration (IMAP/SMTP) ─────────────────────────────────────
+    EMAIL_ADDRESS: str = ""
+    EMAIL_PASSWORD: str = ""
+    IMAP_SERVER: str = "imap.gmail.com"
+    SMTP_SERVER: str = "smtp.gmail.com"
+    SMTP_PORT: int = 587
 
     @property
     def cors_origin_list(self) -> List[str]:
